@@ -1,0 +1,19 @@
+#!/usr/bin/bash
+
+set -e
+
+GREEN='\e[1;32m'
+RESET_COLOR='\033[0m'
+
+case "$1" in
+    configure)
+	# Install the symlink upon first installation
+	mkdir -p /etc/apt/trusted.gpg.d/
+	ln -sf /usr/share/keyrings/kaisen-archive-keyring.gpg \
+	       /etc/apt/trusted.gpg.d/kaisen-archive-keyring.gpg
+	echo $GREEN "Kaisen Linux repositories is now trusted."$RESET_COLOR
+    ;;
+esac
+
+
+
